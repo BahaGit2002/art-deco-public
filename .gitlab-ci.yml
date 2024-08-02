@@ -1,0 +1,41 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  POSTGRES_DB: art_deco
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/art_deco
+
+services:
+  - name: postgres:13
+    alias: postgres
+
+before_script:
+  - export DATABASE_URL="postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+
+build:
+  stage: build
+  script:
+    - pip install poetry
+    - poetry install
+
+test:
+  stage: test
+  script:
+    - poetry run pytest
+  artifacts:
+    when: always
+    paths:
+      - pytest-*.xml
+    reports:
+      junit: pytest-*.xml
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to production..."
+  only:
+    - main
