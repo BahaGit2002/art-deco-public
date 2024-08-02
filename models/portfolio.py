@@ -26,3 +26,6 @@ class PortfolioImage(Base):
     image_url: Mapped[str] = mapped_column(String(255), nullable=True)
     portfolio_id: Mapped[int] = mapped_column(ForeignKey('portfolio.id'))
     portfolio = relationship("Portfolio", back_populates="images")
+
+    def __str__(self):
+        return f'{self.id}'
