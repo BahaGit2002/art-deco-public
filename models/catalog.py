@@ -26,3 +26,6 @@ class CatalogImage(Base):
     catalog_id: Mapped[int] = mapped_column(ForeignKey('catalog.id'))
     image_url: Mapped[str] = mapped_column(String(255), nullable=True)
     catalog = relationship("Catalog", back_populates="images")
+
+    def __str__(self):
+        return f'{self.id}'
