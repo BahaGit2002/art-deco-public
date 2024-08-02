@@ -21,6 +21,7 @@ before_script:
   - export PATH="$HOME/.local/bin:$PATH"
   - poetry --version
   - poetry install --no-dev
+  - poetry run alembic upgrade head
 
 build:
   stage: build
