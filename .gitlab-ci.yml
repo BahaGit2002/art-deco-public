@@ -13,13 +13,13 @@ services:
   - name: postgres:13
     alias: postgres
 
+image: python:3.11-slim
+
 before_script:
-  - export DATABASE_URL="postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+  - apt-get update && apt-get install -y curl
   - curl -sSL https://install.python-poetry.org | python3 -
   - export PATH="$HOME/.local/bin:$PATH"
   - poetry --version
-
-image: python:3.11-slim
 
 build:
   stage: build
