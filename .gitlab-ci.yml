@@ -30,13 +30,7 @@ build:
 test:
   stage: test
   script:
-    - poetry run pytest --junitxml=pytest-report.xml
-  artifacts:
-    when: always
-    paths:
-      - pytest-report.xml
-    reports:
-      junit: pytest-report.xml
+    - poetry run pytest
 
 deploy:
   stage: deploy
