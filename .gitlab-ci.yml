@@ -42,7 +42,9 @@ deploy:
   script:
     - echo "Deploying to production..."
     - mkdir -p ~/.ssh
-    - ssh-keyscan -H 163.47.10.232 >>  ~/.ssh/known_hosts
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - echo "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
     - ssh root@163.47.10.232
       cd /home/art_deco
       git pull origin main
