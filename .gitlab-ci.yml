@@ -51,6 +51,6 @@ deploy:
       git clone git@gitlab.com:BahaGit2002/art_deco.git
       git pull origin main
       docker-compose down
-      docker-compose up --build -d"
+      docker-compose up --build -d
   only:
     - main
