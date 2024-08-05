@@ -45,11 +45,17 @@ deploy:
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-    - ssh -o StrictHostKeyChecking=no root@165.22.191.237 "
-        cd /home/art_deco/ &&
-        git pull origin main) &&
-        docker-compose down &&
+    - |
+      ssh -o StrictHostKeyChecking=no root@165.22.191.237 << 'EOF'
+        if [ ! -d "/home/art_deco" ]; then
+          git clone git@gitlab.com:BahaGit2002/art_deco.git /home/art_deco
+        else
+          cd /home/art_deco
+          git pull origin main
+        fi
+        cd /home/art_deco
+        docker-compose down
         docker-compose up --build -d
-      "
+      EOF
   only:
     - main
