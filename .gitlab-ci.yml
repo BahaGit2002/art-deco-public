@@ -47,11 +47,10 @@ deploy:
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
     - cat ~/.ssh/id_rsa
     - cat ~/.ssh/known_hosts
-    - ssh -v root@163.47.10.232 << 'EOF'
+    - ssh root@163.47.10.232
       cd /home/art_deco
       git pull origin main
       docker compose down
       docker compose up --build -d
-      EOF
   only:
     - main
