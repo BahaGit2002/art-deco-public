@@ -34,16 +34,17 @@ test:
   script:
     - poetry run pytest
 
+default:
+  interruptible: true
+
 deploy:
   stage: deploy
   script:
     - echo "Deploying to production..."
-    - ssh root@163.47.10.232 << 'EOF'
+    - ssh root@163.47.10.232
       cd /home/art_deco
       git pull origin main
       docker compose down
       docker compose up --build -d
-      EOF
   only:
     - main
-  when: manual
