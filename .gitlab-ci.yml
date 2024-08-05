@@ -7,7 +7,7 @@ variables:
   POSTGRES_DB: art_deco
   POSTGRES_USER: postgres
   POSTGRES_PASSWORD: postgres
-  DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/art_deco
+  DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/art_deco
 
 services:
   - name: postgres:13
