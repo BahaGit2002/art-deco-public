@@ -26,7 +26,13 @@ services:
     depends_on:
       - db
     environment:
-      DATABASE_URL: postgresql+asyncpg://postgres_2:postgres@db:5432/art_deco
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/art_deco
+  nginx:
+    build: ./nginx
+    ports:
+      - 80:80
+    depends_on:
+      - web
 
 volumes:
   postgres_data:
