@@ -27,7 +27,7 @@ build:
   stage: build
   script:
     - pip install poetry
-    - poetry install
+    - poetry install --no-root
 
 test:
   stage: test
