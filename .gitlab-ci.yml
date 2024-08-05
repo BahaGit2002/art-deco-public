@@ -38,5 +38,11 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying to production..."
+    - ssh root@163.47.10.232 << 'EOF'
+      cd /home/art_deco
+      git pull origin main
+      docker compose down
+      docker compose up --build -d
+      EOF
   only:
     - main
