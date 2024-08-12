@@ -4,6 +4,7 @@ from sqladmin import Admin
 
 from routers.catalog import router as catalog
 from routers.portfolio import router as portfolio
+from routers.message import router as message
 from admin.catalog import CatalogAdmin, CatalogImageAdmin
 from admin.portfolio import PortfolioAdmin, PortfolioImageAdmin
 from database import engine
@@ -14,6 +15,7 @@ admin = Admin(app, engine)
 add_pagination(app)
 app.include_router(catalog)
 app.include_router(portfolio)
+app.include_router(message)
 admin.add_view(CatalogAdmin)
 admin.add_view(CatalogImageAdmin)
 admin.add_view(PortfolioAdmin)
