@@ -1,4 +1,5 @@
 import os
+from typing import Any, AsyncGenerator
 
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
@@ -16,6 +17,6 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
-async def get_db_session() -> AsyncSession:
+async def get_db_session() -> AsyncGenerator[Any, Any]:
     async with SessionLocal() as session:
         yield session

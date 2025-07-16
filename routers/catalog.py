@@ -1,5 +1,7 @@
+from typing import List, Sequence
+
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi_pagination import Page, paginate
+from fastapi_cache.decorator import cache
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.orm import joinedload
@@ -14,22 +16,22 @@ router = APIRouter(
 )
 
 
-@router.get("/list")
+@router.get("/list", response_model=List[CatalogList])
+@cache(expire=20)
 async def catalog_list(
-        session: AsyncSession = Depends(get_db_session)
-) -> Page[CatalogList]:
+    session: AsyncSession = Depends(get_db_session)
+) -> Sequence[Catalog]:
     query = select(Catalog)
     result = await session.execute(query)
     items = result.scalars().all()
-
-    return paginate(items)
+    return items
 
 
 @router.get("/detail/{pk}", response_model=CatalogDetail)
 async def catalog_detail(
         pk: int,
         session: AsyncSession = Depends(get_db_session)
-) -> CatalogDetail:
+) -> Catalog:
     query = (select(Catalog).options(joinedload(Catalog.images))
              .where(Catalog.id == pk))
     result = await session.execute(query)
